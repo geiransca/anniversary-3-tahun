@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 3rd Anniversary - Ahmad Ukasyah & Geitsha Kirana Sofa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Audio Pengiring -->
+  <audio id="bg-music" src="Nidji – Rahasia Hati.mp3" loop preload="auto"></audio>
+
+  <!-- Canvas Hujan Kelopak Mawar & Love -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- HALAMAN 1: INPUT KODE TANGGAL JADIAN (101223) -->
+  <section id="page-lock" class="page active">
+    <div class="card-glass lock-card">
+      <div class="badge-date">10 • 12 • 2023</div>
+      <h1 class="title-serif">Tiga Tahun Kita</h1>
+      <p class="subtitle">Ahmad Ukasyah &amp; Geitsha Kirana Sofa</p>
+      <p class="instruction">Masukkan kode tanggal spesial kita untuk membuka kejutan ini</p>
+
+      <div class="pin-display" id="pin-display">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <p id="pin-error" class="error-text"></p>
+
+      <div class="keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn action-key" id="clear-btn">Hapus</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn action-key" id="del-btn">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: CERITA AWAL JADIAN & PERJALANAN 3 TAHUN -->
+  <section id="page-story" class="page">
+    <div class="card-glass story-card">
+      <span class="chapter-tag">Babak Perjalanan • 2023 – 2026</span>
+      <h2 class="title-serif">Dari Seporsi Bakso hingga Tiga Tahun Bersama</h2>
+
+      <div class="story-content">
+        <p>
+          <strong>Ahmad Ukasyah</strong> &amp; <strong>Geitsha Kirana Sofa</strong>—siapa sangka cerita kita dimulai dengan cara yang begitu sederhana namun tak pernah tergantikan. Di warung tukang bakso itu, lewat sepasang <em>headset</em> dan alunan suara Google berbahasa Sunda yang lucu, sebuah rasa akhirnya menemukan jalannya untuk resmi menjadi "kita" pada <strong>10 Desember 2023</strong>.
+        </p>
+        <p>
+          Tahun pertama kita lalui dengan penuh warna dan gejolak. Ada tawa, ada salah paham, ada pula air mata yang menguji seberapa kuat kita saling menggenggam. Namun di setiap langkahnya, satu hal yang selalu kurasakan: aku tetap bersyukur semesta mempertemukanku denganmu.
+        </p>
+        <p>
+          Kini, langkah kita telah sampai di <strong>tahun ketiga</strong>. Badai dan masalah datang silih berganti, tetapi terima kasih karena kamu tidak pernah memilih pergi. Terima kasih sudah tetap bertahan, tumbuh, dan berjalan berdampingan sampai hari ini.
+        </p>
+      </div>
+
+      <button type="button" id="btn-to-heart" class="btn-primary">
+        Siap ke kejutan selanjutnya? ❤️
+      </button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: LOVE KELOPAK MAWAR INTERAKTIF & PERTANYAAN -->
+  <section id="page-heart" class="page">
+    <div class="heart-wrapper">
+      <p class="touch-hint">Sentuh atau usap kelopak mawar di bawah ini ✨</p>
+      <canvas id="heart-canvas" width="360" height="320"></canvas>
+
+      <div class="question-box card-glass">
+        <h2 class="title-serif quote-text">
+          “Salah satu hal yang paling aku syukuri di hidup ini adalah bertemu dengan kamu...”
+        </h2>
+        <p class="question-prompt">Apakah kamu juga bersyukur bertemu denganku?</p>
+
+        <div class="choice-buttons">
+          <button type="button" id="btn-yes" class="btn-primary">Iya, sangat bersyukur ❤️</button>
+          <button type="button" id="btn-no" class="btn-secondary">Tidak</button>
+        </div>
+
+        <div id="sad-reaction" class="sad-box hidden">
+          <div class="crying-emoji">😭</div>
+          <p>Yah kok tidak... coba pencet yang Iya dong 🥺</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 4: GALERI FOTO ALA IG STORY (10 DETIK / FOTO) -->
+  <section id="page-gallery" class="page">
+    <div class="gallery-container">
+      <h1 class="anniversary-banner">✨ Happy 3rd Anniversary ✨</h1>
+      <p class="couple-sub">Ahmad Ukasyah &amp; Geitsha Kirana Sofa</p>
+
+      <div class="ig-story-frame" id="story-frame">
+        <!-- Progress Bars 10 Detik -->
+        <div class="story-progress-bars" id="progress-bars"></div>
+
+        <!-- Header Profil IG Story -->
+        <div class="story-header">
+          <div class="story-avatar">U&amp;G</div>
+          <div class="story-meta">
+            <span class="story-username">ukasyah.geitsha</span>
+            <span class="story-music">🎵 Nidji – Rahasia Hati</span>
+          </div>
+          <button type="button" id="btn-mute" class="mute-btn" title="Matikan/Nyalakan Musik">🔊</button>
+        </div>
+
+        <!-- Area Foto Bergulir -->
+        <div class="story-image-wrapper">
+          <img id="story-img" src="foto1.jpeg" alt="Kenangan Kita" />
+          <div class="tap-zone left" id="tap-prev"></div>
+          <div class="tap-zone right" id="tap-next"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
